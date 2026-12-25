@@ -19,10 +19,10 @@ type Debug struct {
 }
 
 func NewDebug(c *gin.Context, hostname string) Debug {
-	remoteIP, _ := c.RemoteIP()
+	remoteIP := c.RemoteIP()
 	return Debug{
 		ClientIP:       c.ClientIP(),
-		RemoteIP:       remoteIP.String(),
+		RemoteIP:       remoteIP,
 		Time:           time.Now(),
 		Hostname:       hostname,
 		RequestHeaders: flattenHeaders(c.Request.Header),
